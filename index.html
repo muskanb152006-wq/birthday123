@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 🔐 PASSWORD LOCK -->
+<div id="siteLock" class="site-lock">
+
+    <div class="lock-card">
+
+        <div class="lock-icon">🔐</div>
+
+        <p class="lock-small">A LITTLE SURPRISE AWAITS</p>
+
+        <h1>For Chikku ❤️</h1>
+
+        <p class="lock-text">
+            Only one special person<br>
+            can unlock this...
+        </p>
+
+        <input
+            type="password"
+            id="sitePassword"
+            class="password-input"
+            placeholder="Enter the secret password"
+            autocomplete="off"
+        >
+
+        <button
+            onclick="unlockWebsite()"
+            class="unlock-btn">
+            Unlock My Surprise ✨
+        </button>
+
+        <p id="passwordError" class="password-error"></p>
+
+    </div>
+
+</div>
+
+</div>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Chikku ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="secretMoon" onclick="checkMoonClick()">🌙</div>
+
+  <section class="intro screen" id="intro">
+    <div class="fog"></div>
+    <h2 id="typewriter"></h2>
+    <p>Touch to open your surprise 💌</p>
+    <p class="small-text">with all my love ❤️</p>
+  </section>
+
+  <section class="page-one screen hidden" id="hero">
+    <div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+    <div class="content">
+      <p class="welcome">Welcome to your magical birthday storybook</p>
+      <h1>Happy Birthday,<br><span>Chikku</span> ❤️</h1>
+      <p class="wish">Tonight, every star in the sky is shining just for you...</p>
+      <button class="btn" onclick="showEnvelope()">Begin Our Story ✨</button>
+    </div>
+  </section>
+
+  <section class="envelope-page screen hidden" id="envelopeSection">
+    <div class="envelope-box">
+      <p class="mini-text">Someone wrote this only for you...</p>
+      <div class="envelope">💌</div>
+      <h1>A Little Khat For You</h1>
+      <p class="envelope-line">
+        Before the birthday wishes begin,<br>
+        open this tiny letter from my heart.
+      </p>
+      <button class="btn" onclick="showLetter()">Open Letter 💕</button>
+    </div>
+  </section>
+
+  <section class="letter-page screen hidden" id="letterSection">
+    <div class="dust dust1"></div>
+    <div class="dust dust2"></div>
+    <div class="dust dust3"></div>
+    <div class="dust dust4"></div>
+
+    <div class="paper">
+      <h1> My Chikku,</h1>
+      <p id="letterText"></p>
+
+      <h3>
+        With all my love,<br>
+        Musu ❤️
+      </h3>
+
+      <button class="btn" onclick="showMemory()">Next Memory 📸</button>
+    </div>
+  </section>
+
+  <section class="memory-page screen hidden" id="memorySection">
+    <h1 class="memory-title">Our Little Memories 📸</h1>
+
+    <div class="album">
+      <div class="polaroid">
+        <img src="images/memory1.jpg">
+        <p>Cutu Putu Baby ❤️</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="images/memory2.jpg">
+        <p> Awwww Motuuuuu ✨</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="images/memory3.jpg">
+        <p>Forever my favourite 📸</p>
+      </div>
+    </div>
+<button class="btn" onclick="showStarry()">
+    There's More For You ✨
+</button>
+    <div class="photo-popup hidden" id="photoPopup" onclick="closePhoto()">
+  <img id="popupImg">
+  <p id="popupText"></p>
+</div>
+  </section>
+  
+
+<section class="starry-page screen hidden" id="starrySection">
+
+  <div class="sky-content">
+    <h1 class="sky-title">The Sky Wrote Your Name ✨</h1>
+
+    <p class="sky-subtitle">
+      I kept a few little wishes for you in these stars...
+    </p>
+  </div>
+
+  <div class="star star1" onclick="showStarMessage('I hope this year brings you closer to every dream you have been working so hard for. I am always rooting for you. 🌙❤️')"></div>
+  <div class="star star2" onclick="showStarMessage('Thank you for existing... you make this world a little brighter just by being in it. 🌙')"></div>
+  <div class="star star3" onclick="showStarMessage('Some people come into our lives and quietly become our favourite place. Thank you for being mine. 🌌')"></div>
+  <div class="star star4" onclick="showStarMessage('If I could make one wish today, it would be for your happiness to last forever. ✨')"></div>
+  <div class="star star5" onclick="showStarMessage('Years will pass, birthdays will come and go... but I hope this little website always reminds you that someone once made every page with love, just for you. ❤️')"></div>
+  <div class="star star6" onclick="showStarMessage('Whenever life feels heavy, I hope you remember how incredibly strong you are. 🌼')"></div>
+  <div class="star star7" onclick="showStarMessage('Happy 24th Birthday, Chikku 🌙')"></div>
+  <div class="star star8" onclick="showStarMessage(' I hope life always protects your smile, because it is precious to me. 🌙❤️✨')"></div>
+  <div class="star-message" id="starMessage">
+    Touch a star and read what it kept for you 🌙
+  </div>
+
+  <button class="btn next-star-btn" onclick="showScratch()">
+    Come A Little Closer 🤍
+  </button>
+
+</section>
+  
+<section class="scratch-page screen hidden" id="scratchSection">
+  <h1>A Little Secret For You ✨</h1>
+  <p class="scratch-subtitle">Scratch the card to reveal my message...</p>
+
+  <div class="scratch-card">
+    <div class="scratch-message">
+      
+      <p>
+      You always ask me, "Why you?"
+Here's the answer...
+Because with you, I never have to pretend to be someone else. You let me be my childish self. You are the only person I trust with all my heart. You've seen my worst mood swings, listened to my silly arguments, fulfilled my crazy demands, and still stayed. You never made me feel like I was too much. You simply loved me anyway. And that's why... no matter what happens, it will always be you. ❤️"Thank you for never giving up on me, even on the days I made it difficult." ❤️
+      </p>
+      
+    </div>
+
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+
+  <button class="btn hidden" id="scratchNextBtn" onclick="showReasons()">
+ Let's Keep Turning Pages 🍂
+</button>
+</section>
+<section class="notebook-page screen hidden" id="reasonsSection">
+  <h1 class="notebook-title">Why You're My Favourite Person ❤️</h1>
+
+  <div class="notebook">
+
+  <div class="note-page" id="notePage">
+
+    <div class="left-page">
+      <p class="page-count" id="pageCount">Page 1 / 6</p>
+
+      <h2>Because...</h2>
+
+      <p id="reasonText">
+        You always make me feel safe, even when I act childish. ❤️
+      </p>
+    </div>
+
+    <div class="right-page">
+      <img id="reasonImg" src="images/memory1.jpg">
+
+      <p id="reasonCaption">
+        My comfort person ❤️
+      </p>
+    </div>
+
+  </div>
+
+</div>
+  </div>
+
+  <button class="btn" onclick="nextReason()">Turn Page 📖</button>
+</section>
+<section class="notes-page screen hidden" id="notesSection">
+
+  <h1 class="notes-title">Five Little Notes For You 💌</h1>
+
+  <p class="notes-subtitle">
+    Click each note to read what my heart wants to say...
+  </p>
+
+  <div class="hanging-notes">
+
+    <div class="hanging-card" onclick="flipNote(this)">
+      <div class="note-inner">
+        <div class="note-front">
+          <span>📌</span>
+          <h2> I Love U ❤️</h2>
+          <p>Open me 🌸</p>
+        </div>
+
+        <div class="note-back">
+          <h2>Thank You 🤍</h2>
+
+          <p>
+            This is what i want to say! 🫶🏻
+
+Thank you for being an amazing person who's always been there for me, listened, and supported me. Your presence in my life has meant so much, and I can't thank you enough for all that you have done. You always manage to make me happy, even when i am upset, and you've never failed to cheer me up. I'm grateful for all the great memories we have shared, the laughs, the chats, and showing me how to do things that i found difficult. You make everything so much easier to understand. Thank you so much for everything. 🥺🫀💕
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hanging-card" onclick="flipNote(this)">
+      <div class="note-inner">
+        <div class="note-front">
+          <span>📌</span>
+          <h2>Just Stay Mine</h2>
+          <p>Open me ❤️</p>
+        </div>
+
+        <div class="note-back">
+          <h2>Just Stay Mine ❤️</h2>
+
+          <p>
+            I exactly don't remember how and when I started falling for you. All I know now is "You belong to me". Yes, you are mine and I am proud to say that I chose you to irritate for the rest of my life. I don't care about the world, all I know is you will never leave me alone no matter what. You are special, your vibes are rare and I feel complete when I am with you.
+
+I just wanna be with you for the rest of my life. I will tease you, irritate you and trouble you for sure but I promise I will always love you like no one else can ever.
+
+Just Stay Mine. I Love You A Lot. ❤️
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hanging-card" onclick="flipNote(this)">
+      <div class="note-inner">
+        <div class="note-front">
+          <span>📌</span>
+          <h2>A Part of Me</h2>
+          <p>Open me 🌙</p>
+        </div>
+
+        <div class="note-back">
+          <h2>A Part of Me That Is Still Yours</h2>
+
+          <p>
+I never imagined how much one person could mean to me 🥺❤️ until you came into my life 🌎✨. From the moment we met 🤍, everything changed 💫. You weren’t just a person to me—you became my safe place 🫂, my reason to smile 😊, my peace 🌸, my happiness 💕, my everything ❤️‍🩹.
+
+Even now, when we’re apart 🌙💭, you’re always in my thoughts 🤍. Whether it’s a quiet moment at night 🌌✨ or when I’m lost in a crowd 🚶‍♀️🌍, I still feel your presence in my heart ❤️. You gave me a love that felt so real 🥹💖, so deep 🌊❤️, and no matter how much time passes ⏳, a part of me will always be yours 🤍♾️.
+
+I know we’ve taken separate paths 🛤️, and maybe this is where we’re meant to be 🌙. But if nothing else 🥹, I hope you always remember the way I cared for you ❤️‍🩹🌹. Even if the world moves on 🌍✨, my love for you remains unchanged 🤍, unwavering 💖. You’ll always be the piece of my life 🧩❤️ that feels like home 🏡🤍.
+
+🥹❤️🌹 Forever a part of my heart. Always. ♾️🤍 💕🫂✨🌙
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hanging-card" onclick="flipNote(this)">
+      <div class="note-inner">
+        <div class="note-front">
+          <span>📌</span>
+          <h2>My Whole Life</h2>
+          <p>Open me ✨</p>
+        </div>
+
+        <div class="note-back">
+          <h2>To The Man I Want Beside Me</h2>
+
+          <p>
+           I still remember the very first time we met 🥹, how I fell in love with you ❤️ and your smile 😊, and how everything happened unexpectedly ✨. We both didn't expect it, it was God 🙏 who made it happen because He knows we both need each other to complete the love story He made. 💞 I am beyond blessed 🌸 and thankful 🙏 that someone like you came into my life. ❤️
+
+Thank you... Thank you for making me realize 🥹 and making me feel that I deserve to be loved 💖, to be happy 😊, and to have someone as amazing as you are. ❤️
+
+Thank you for loving me 🫂 and everything about me, thank you for accepting me 🤍, all my flaws and mistakes that I made from the past. Don't forget that I accept you as well, just the way you are. 💕 I pray to God 🙏 to guide us always because you are the one I want to spend my whole life with. ❤️ I'm so lucky 🍀 enough to have an ideal man that every girl dreams of. 🥹💖
+
+Thank you for coming into my life 🌹, for loving me unconditionally ❤️, for motivating me every day 🌸 to be beautiful ✨, and for always holding my hands 🤝 so tight that I know you will never ever let me go. 🫶 I just want you to know that I love you with every ounce of my being. ❤️♾️
+
+Lastly, rest assured 🤍 that you have me, my heart ❤️ and my soul ✨, forever. ♾️💍💕
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hanging-card" onclick="flipNote(this)">
+      <div class="note-inner">
+        <div class="note-front">
+          <span>📌</span>
+          <h2>Open Me Last</h2>
+          <p>One last note 🎁</p>
+        </div>
+
+        <div class="note-back">
+          <h2>One Last Note ❤️</h2>
+
+          <p>
+            I am asked why do I love you? 🤍
+And I look at them with much confusion. 🥹
+It’s like asking why is the sky blue? ☁️💙
+Why do birds sing? 🕊️🎶
+And why does the sea have endless waves? 🌊✨
+
+How can I explain that when I’m with you I feel alive? ❤️
+That only your voice restores me. 🫶🎧
+And the years have not dampened our chemistry. 💖⏳
+That when I see you I do not judge you. 🥹🤍
+Because what I feel for you is genuine. ❤️✨
+
+How to explain that my love for you is like the wind? 🍃💕
+Although eyes cannot see it. 👀
+It is a force whose vibration one can feel. ✨💓
+How to explain that love can even control the rate of a lover’s breathing? ❤️‍🔥🫀
+
+The truth is that our love ❤️
+Needs no explanation. ♾️🤍
+They can call me crazy. 🤭
+But this is a love that inspires me. 🌹✨
+And always makes me take steps. 🚶❤️
+That my conscience with peace admires. 🕊️🤍
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button 
+    class="btn notes-next-btn"
+    onclick="showPuzzlePage()">
+    Keep Reading My Heart ❤️
+</button>
+</section>
+<!-- ================= SECRET MESSAGE PAGE ================= -->
+
+<section class="puzzle-page screen hidden" id="puzzlePage">
+
+    <div class="puzzle-overlay">
+
+        <h1>A Secret Message For You 🔐</h1>
+
+        <p class="puzzle-subtitle">
+            I left something here for you...
+            but you'll have to figure it out yourself. ✨
+        </p>
+
+
+        <!-- ENCRYPTED MESSAGE CARD -->
+
+        <div class="encrypted-card">
+
+            <div class="lock">🔐</div>
+
+            <h2>Can You Decode This?</h2>
+
+            <p class="encrypted-message">
+                9 13 / 1 12 23 1 25 19 /
+                16 18 15 21 4 / 15 6 / 25 15 21
+            </p>
+
+
+            <!-- ANSWER INPUT -->
+
+            <input
+                type="text"
+                id="secretAnswer"
+                placeholder="Enter the secret message..."
+                autocomplete="off"
+            >
+
+            <button
+                class="decode-btn"
+                onclick="decodeMessage()">
+                Unlock My Message 🔓
+            </button>
+
+
+            <!-- HINT / RESULT -->
+
+            <p id="wrongMessage" class="wrong-message"></p>
+
+
+            <!-- SUCCESS MESSAGE -->
+
+            <div id="successMessage" class="success-message hidden">
+
+                <div class="unlock-animation">
+                    🔓
+                </div>
+
+                <h2>You Cracked My Secret! ✨</h2>
+
+                <p>
+                    I AM ALWAYS PROUD OF YOU ❤️
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEXT BUTTON -->
+
+        <!-- NEXT BUTTON -->
+
+<button
+    id="fortuneBtn"
+    class="next-puzzle-btn hidden"
+    onclick="showWishPage()">
+    There's More Waiting For You... 🔮
+</button>
+    </div>
+    
+</section>
+<!-- ================= WISH PAGE ================= -->
+
+<section id="wishPage" class="wish-page hidden">
+
+    <!-- STARS BACKGROUND -->
+    <div class="wish-stars">
+        <span class="wish-star star-a">✦</span>
+        <span class="wish-star star-b">✧</span>
+        <span class="wish-star star-c">⋆</span>
+        <span class="wish-star star-d">✦</span>
+        <span class="wish-star star-e">✧</span>
+        <span class="wish-star star-f">⋆</span>
+        <span class="wish-star star-g">✦</span>
+        <span class="wish-star star-h">✧</span>
+        <span class="wish-star star-i">⋆</span>
+        <span class="wish-star star-j">✦</span>
+    </div>
+
+
+    <!-- WISH INPUT -->
+    <div
+        id="wishInputContent"
+        class="wish-input-content">
+
+        <div class="wish-small-stars">
+            ✦ ✧ ✦
+        </div>
+
+        <p class="wish-eyebrow">
+            A little moment just for you ✨
+        </p>
+
+        <h1>
+            Make a Wish... 🌙
+        </h1>
+
+        <p class="wish-description">
+            Close your eyes and make a little wish
+            to the stars above...
+        </p>
+
+        <textarea
+            id="wishInput"
+            maxlength="300"
+            placeholder="Write your wish here... 💫">
+        </textarea>
+
+        <button
+            class="wish-send-btn"
+            onclick="sendWish()">
+
+            Send My Wish ✨
+
+        </button>
+
+    </div>
+
+
+    <!-- SMOKE TRANSITION -->
+
+    <div
+        id="wishSmoke"
+        class="wish-smoke">
+
+        <div class="smoke-cloud smoke-1"></div>
+        <div class="smoke-cloud smoke-2"></div>
+        <div class="smoke-cloud smoke-3"></div>
+        <div class="smoke-cloud smoke-4"></div>
+        <div class="smoke-cloud smoke-5"></div>
+
+    </div>
+
+
+    <!-- WISH MESSAGES -->
+
+    <div
+        id="wishMessages"
+        class="wish-transition-content">
+
+        <div class="wish-message first-wish-message">
+            ✨ Your wish has been sent to the stars... ✨
+        </div>
+
+        <div class="wish-message second-wish-message">
+            May your wish come true very soon. 🌙❤️
+        </div>
+
+        <div class="final-wish-message">
+
+            <p>
+                Bas ab ye wish sitaron tak pahunch gayi hai... 🌙✨
+            </p>
+
+            <p>
+                Aur meri dua hai ki tumhari ye ichha
+                bahut jald puri ho. ❤️
+            </p>
+
+            <button
+                id="wishCakeBtn"
+                class="next-wish-btn hidden"
+                onclick="showCakePage()">
+
+                Continue to One Last Celebration 🎂
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =====================================================
+     🎂 FINAL BIRTHDAY PAGE
+     ===================================================== -->
+
+<section id="cakePage" class="cake-page hidden">
+
+    <!-- BACKGROUND STARS -->
+    <div class="cake-bg-stars">
+        <span>✦</span>
+        <span>✧</span>
+        <span>⋆</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>⋆</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>⋆</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>⋆</span>
+    </div>
+
+
+    <!-- INTRO -->
+    <div class="cake-intro">
+
+        <p class="cake-mini-title">
+            ✨ One last little celebration ✨
+        </p>
+
+        <h1>
+            Happy Birthday,
+            <span>Chikku</span> 🎂
+        </h1>
+
+        <p class="cake-subtitle">
+            Make one final wish before the candles disappear...
+        </p>
+
+    </div>
+
+
+    <!-- CAKE AREA -->
+    <div class="cake-scene">
+
+        <!-- GLOW -->
+        <div class="cake-glow"></div>
+
+
+        <!-- CAKE -->
+        <div class="pretty-cake">
+
+            <!-- CANDLES -->
+            <div class="pretty-candles">
+
+                <div class="pretty-candle candle-one">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="pretty-candle candle-two">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="pretty-candle candle-three">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="pretty-candle candle-four">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="pretty-candle candle-five">
+                    <div class="flame"></div>
+                </div>
+
+            </div>
+
+
+            <!-- TOP -->
+            <div class="cake-top-layer">
+
+                <div class="cake-cream">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <!-- MIDDLE -->
+            <div class="cake-middle-layer">
+
+                <div class="cake-decoration">
+                    ✦
+                </div>
+
+                <div class="cake-decoration">
+                    ♡
+                </div>
+
+                <div class="cake-decoration">
+                    ✦
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM -->
+            <div class="cake-bottom-layer">
+
+                <div class="cake-bottom-decoration"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CAKE PLATE -->
+        <div class="cake-plate"></div>
+
+    </div>
+
+
+    <!-- COUNTDOWN -->
+    <div
+        id="cakeCountdown"
+        class="cake-countdown">
+
+        3
+
+    </div>
+
+
+    <!-- BLOW MESSAGE -->
+    <div
+        id="blowMessage"
+        class="blow-message">
+
+        <span>💨</span>
+
+        <p>
+            Make your final wish... ✨
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         STAR BURST
+         ================================================= -->
+
+    <div
+        id="starBurst"
+        class="star-burst">
+
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>⋆</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>⋆</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>⋆</span>
+        <span>✧</span>
+        <span>✦</span>
+
+    </div>
+
+
+    <!-- =================================================
+         FINAL NEWSLETTER
+         ================================================= -->
+
+    <div
+        id="cakeFinalMessage"
+        class="cake-newsletter hidden">
+
+
+        <!-- PAPER -->
+        <div class="newsletter-paper">
+
+
+            <!-- TOP DECORATION -->
+            <div class="newsletter-top">
+
+                <span>✦</span>
+
+                <div class="newsletter-line"></div>
+
+                <span>♡</span>
+
+                <div class="newsletter-line"></div>
+
+                <span>✦</span>
+
+            </div>
+
+
+            <!-- SMALL TITLE -->
+            <p class="newsletter-small">
+                A SPECIAL EDITION
+            </p>
+
+
+            <!-- MAIN TITLE -->
+            <h2>
+                One Last Letter
+            </h2>
+
+
+            <p class="newsletter-for">
+                For My Chikku ❤️
+            </p>
+
+
+            <div class="newsletter-divider">
+                ✦ ───────── ♡ ───────── ✦
+            </div>
+
+
+            <!-- LETTER -->
+            <div class="newsletter-content">
+
+                <p>
+                    My Chikku,
+                </p>
+
+                <p>
+                    If you've made it all the way here,
+                    then I hope you know just how much
+                    this little birthday story meant to me.
+                    🥺❤️
+                </p>
+
+                <p>
+                    I wanted to give you something that
+                    wasn't just a birthday wish, but a
+                    collection of little pieces of my heart.
+                    Every page, every picture, every word
+                    was made thinking about you.
+                </p>
+
+                <p>
+                    Thank you for being someone I can laugh
+                    with, annoy, talk to, and simply be myself
+                    around. Some of my favourite memories
+                    are the little moments that probably
+                    seemed ordinary at the time.
+                </p>
+
+                <p>
+                    I hope this new year of your life brings
+                    you happiness, peace, success and all the
+                    beautiful things you deserve. ✨
+                </p>
+
+                <p>
+                    And whenever life gets difficult,
+                    I hope you remember that there is always
+                    someone cheering for you and believing
+                    in you. 🤍
+                </p>
+
+                <p class="newsletter-final-line">
+                    Keep smiling, keep dreaming,
+                    and never stop being you. ❤️
+                </p>
+
+            </div>
+
+
+            <!-- SIGNATURE -->
+            <div class="newsletter-signature">
+
+                <p>
+                    With all my love,
+                </p>
+
+                <h3>
+                    Musu ♡
+                </h3>
+
+            </div>
+
+
+            <!-- BOTTOM -->
+            <div class="newsletter-bottom">
+
+                <span>HAPPY BIRTHDAY</span>
+
+                <span>✦</span>
+
+                <span>CHIKKU</span>
+
+                <span>✦</span>
+
+                <span>FOREVER ♡</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</section>
+
+
+  <audio id="bgMusic" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
